@@ -1,0 +1,37 @@
+# Скомпилированные файлы
+*.exe
+*.out
+*.o
+*.obj
+*.ilk
+*.pdb
+
+# Файлы Visual Studio
+.vs/
+Debug/
+Release/
+x64/
+x86/
+*.vcxproj.user
+*.sln.docstates
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Папки сборки
+build/
+out/
+
+# Временные файлы
+*.tmp
+*.log
+
+# Файлы редакторов
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Лог коммитов (будет создаваться хуком)
+commit.log
