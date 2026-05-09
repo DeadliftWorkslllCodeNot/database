@@ -877,6 +877,49 @@ void sort(Products* mass, int count) {
     
 }
 
+void calculate_total_value(Products* mass, int count) {
+    if (mass == NULL || count == 0) {
+        printf("\n[ERROR] Database is empty. Please load or initialize data first.\n");
+        return;
+    }
+
+    // Create a temporary copy for sorting
+    Products* sorted = (Products*)malloc(count * sizeof(Products));
+    if (sorted == NULL) {
+        printf("Memory error\n");
+        return;
+    }
+    memcpy(sorted, mass, count * sizeof(Products));
+
+    // Sort by total value (price * num) descending
+    for (int i = 0; i < count - 1; i++) {
+        for (int j = 0; j < count - i - 1; j++) {
+            long long value_current = (long long)sorted[j].price * sorted[j].num;
+            long long value_next = (long long)sorted[j + 1].price * sorted[j + 1].num;
+            if (value_current < value_next) {
+                Products temp = sorted[j];
+                sorted[j] = sorted[j + 1];
+                sorted[j + 1] = temp;
+            }
+        }
+    }
+
+    long long total_value = 0;
+    int negative_warnings = 0;
+    printf("\n--- TOTAL STOCK VALUE ---\n");
+    for (int i = 0; i < count; i++) {
+        long long val = (long long)sorted[i].price * sorted[i].num;
+        if (sorted[i].price < 0 || sorted[i].num < 0) {
+            printf("[WARNING] Negative value detected for '%s'\n", sorted[i].name);
+            negative_warnings++;
+        }
+        printf("%-20s: %lld\n", sorted[i].name, val);
+        total_value += val;
+    }
+
+    free(sorted);
+}
+
 void menu(Products** mass, int* count) {
     char choice;
     do {
@@ -890,7 +933,8 @@ void menu(Products** mass, int* count) {
         printf("6. Search\n");
         printf("7. Sort database\n");
         printf("8. Display database\n");
-        printf("9. Save database to file\n");
+        printf("9. Calculate total stock value\n");
+        printf("10. Save database to file\n");
         printf("0. Exit\n");
 
         printf("\nSelect action: ");
@@ -960,6 +1004,14 @@ void menu(Products** mass, int* count) {
             break;
         }
         case 9: {
+            if (*mass == NULL || *count == 0) {
+                printf("\nDatabase is empty. Please initialize first.\n");
+            } else {
+                calculate_total_value(*mass, *count);
+            }
+            break;
+        }
+        case 10: {
             char filename[100];
             printf("Enter filename to save: ");
             fgets(filename, 100, stdin);
