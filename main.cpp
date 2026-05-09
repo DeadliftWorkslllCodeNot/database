@@ -879,7 +879,7 @@ void sort(Products* mass, int count) {
 
 void calculate_total_value(Products* mass, int count) {
     if (mass == NULL || count == 0) {
-        printf("\nDatabase is empty. Nothing to calculate.\n");
+        printf("\n[ERROR] Database is empty. Please load or initialize data first.\n");
         return;
     }
 
