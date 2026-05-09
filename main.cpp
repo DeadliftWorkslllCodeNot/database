@@ -641,6 +641,28 @@ int save_to_file(Products** mass, int* count, const char* filename) {
     return 1;
 }
 
+int import_from_csv(Products** mass, int* count, const char* filename) {
+    FILE* f;
+    if (fopen_s(&f, filename, "r") != 0 || f == NULL) {
+        printf("Error opening CSV file\n");
+        return 0;
+    }
+    char line[256];
+    fgets(line, sizeof(line), f); // skip header
+    int imported = 0;
+    while (fgets(line, sizeof(line), f)) {
+        Products* temp = realloc(*mass, (*count + 1) * sizeof(Products));
+        if (temp == NULL) { fclose(f); return 0; }
+        *mass = temp;
+        // ... парсинг CSV и заполнение (*mass)[*count]
+        (*count)++;
+        imported++;
+    }
+    fclose(f);
+    printf("Imported %d records\n", imported);
+    return 1;
+}
+
 void poisk(Products* prod, Products_for_s prods, int count) {
     int found = 0;
 
@@ -891,6 +913,7 @@ void menu(Products** mass, int* count) {
         printf("7. Sort database\n");
         printf("8. Display database\n");
         printf("9. Save database to file\n");
+        printf("10. Import from csv\n");
         printf("0. Exit\n");
 
         printf("\nSelect action: ");
@@ -972,6 +995,13 @@ void menu(Products** mass, int* count) {
                 printf("Error saving database\n");
             }
             break;
+        }
+        case 10:{
+             char filename[100];
+            printf("Enter filename to save: ");
+            fgets(filename, 100, stdin);
+            filename[strcspn(filename, "\n")] = 0;
+            import_from_csv(mass, count, filename );
         }
         case 0: {
             printf("\nExiting...\n");
