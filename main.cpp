@@ -883,15 +883,38 @@ void calculate_total_value(Products* mass, int count) {
         return;
     }
 
-    long long total_value = 0;
-    for (int i = 0; i < count; i++) {
-        total_value += (long long)mass[i].price * mass[i].num;
+    // Create a temporary copy for sorting
+    Products* sorted = malloc(count * sizeof(Products));
+    if (sorted == NULL) {
+        printf("Memory error\n");
+        return;
+    }
+    memcpy(sorted, mass, count * sizeof(Products));
+
+    // Sort by total value (price * num) descending
+    for (int i = 0; i < count - 1; i++) {
+        for (int j = 0; j < count - i - 1; j++) {
+            long long val1 = (long long)sorted[j].price * sorted[j].num;
+            long long val2 = (long long)sorted[j + 1].price * sorted[j + 1].num;
+            if (val1 < val2) {
+                Products temp = sorted[j];
+                sorted[j] = sorted[j + 1];
+                sorted[j + 1] = temp;
+            }
+        }
     }
 
+    long long total_value = 0;
     printf("\n--- TOTAL STOCK VALUE ---\n");
-    printf("Products: %d\n", count);
-    printf("Total value: %lld\n", total_value);
+    for (int i = 0; i < count; i++) {
+        long long val = (long long)sorted[i].price * sorted[i].num;
+        printf("%-20s: %lld\n", sorted[i].name, val);
+        total_value += val;
+    }
     printf("-------------------------\n");
+    printf("Total value: %lld\n", total_value);
+
+    free(sorted);
 }
 
 void menu(Products** mass, int* count) {
