@@ -877,6 +877,23 @@ void sort(Products* mass, int count) {
     
 }
 
+void calculate_total_value(Products* mass, int count) {
+    if (mass == NULL || count == 0) {
+        printf("\nDatabase is empty. Nothing to calculate.\n");
+        return;
+    }
+
+    long long total_value = 0;
+    for (int i = 0; i < count; i++) {
+        total_value += (long long)mass[i].price * mass[i].num;
+    }
+
+    printf("\n--- TOTAL STOCK VALUE ---\n");
+    printf("Products: %d\n", count);
+    printf("Total value: %lld\n", total_value);
+    printf("-------------------------\n");
+}
+
 void menu(Products** mass, int* count) {
     char choice;
     do {
@@ -890,7 +907,8 @@ void menu(Products** mass, int* count) {
         printf("6. Search\n");
         printf("7. Sort database\n");
         printf("8. Display database\n");
-        printf("9. Save database to file\n");
+        printf("9. Calculate total stock value\n");
+        printf("10. Save database to file\n");
         printf("0. Exit\n");
 
         printf("\nSelect action: ");
@@ -960,6 +978,14 @@ void menu(Products** mass, int* count) {
             break;
         }
         case 9: {
+            if (*mass == NULL || *count == 0) {
+                printf("\nDatabase is empty. Please initialize first.\n");
+            } else {
+                calculate_total_value(*mass, *count);
+            }
+            break;
+        }
+        case 10: {
             char filename[100];
             printf("Enter filename to save: ");
             fgets(filename, 100, stdin);
