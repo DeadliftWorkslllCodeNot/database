@@ -884,7 +884,7 @@ void calculate_total_value(Products* mass, int count) {
     }
 
     // Create a temporary copy for sorting
-    Products* sorted = malloc(count * sizeof(Products));
+    Products* sorted = (Products*)malloc(count * sizeof(Products));
     if (sorted == NULL) {
         printf("Memory error\n");
         return;
@@ -894,9 +894,9 @@ void calculate_total_value(Products* mass, int count) {
     // Sort by total value (price * num) descending
     for (int i = 0; i < count - 1; i++) {
         for (int j = 0; j < count - i - 1; j++) {
-            long long val1 = (long long)sorted[j].price * sorted[j].num;
-            long long val2 = (long long)sorted[j + 1].price * sorted[j + 1].num;
-            if (val1 < val2) {
+            long long value_current = (long long)sorted[j].price * sorted[j].num;
+            long long value_next = (long long)sorted[j + 1].price * sorted[j + 1].num;
+            if (value_current < value_next) {
                 Products temp = sorted[j];
                 sorted[j] = sorted[j + 1];
                 sorted[j + 1] = temp;
@@ -905,14 +905,17 @@ void calculate_total_value(Products* mass, int count) {
     }
 
     long long total_value = 0;
+    int negative_warnings = 0;
     printf("\n--- TOTAL STOCK VALUE ---\n");
     for (int i = 0; i < count; i++) {
         long long val = (long long)sorted[i].price * sorted[i].num;
+        if (sorted[i].price < 0 || sorted[i].num < 0) {
+            printf("[WARNING] Negative value detected for '%s'\n", sorted[i].name);
+            negative_warnings++;
+        }
         printf("%-20s: %lld\n", sorted[i].name, val);
         total_value += val;
     }
-    printf("-------------------------\n");
-    printf("Total value: %lld\n", total_value);
 
     free(sorted);
 }
