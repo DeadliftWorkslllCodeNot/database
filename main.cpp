@@ -663,7 +663,6 @@ int import_from_csv(Products** mass, int* count, const char* filename) {
     return 1;
 }
 
-
 void export_to_csv(Products* mass, int count, const char* filename) {
     FILE* f;
     if (fopen_s(&f, filename, "w") != 0 || f == NULL) {
@@ -681,7 +680,6 @@ void export_to_csv(Products* mass, int count, const char* filename) {
 }
 
 void poisk(Products* prod, Products_for_s prods, int count) {
-    int found = 0;
 
     Products* mass = NULL;
     int fount = 0;
@@ -1066,7 +1064,7 @@ void menu(Products** mass, int* count) {
     } while (choice != 0);
 }
 
-void main() {
+int main() {
     setlocale(LC_ALL, "C");
 
     Products* mass = NULL;
@@ -1077,4 +1075,5 @@ void main() {
     if (mass != NULL) { 
         free(mass); 
     }
+    return 0;
 }
