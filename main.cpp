@@ -640,7 +640,21 @@ int save_to_file(Products** mass, int* count, const char* filename) {
     printf("Saved %d records to file: %s\n", *count, filename);
     return 1;
 }
-
+void export_to_csv(Products* mass, int count, const char* filename) {
+    FILE* f;
+    if (fopen_s(&f, filename, "w") != 0 || f == NULL) {
+        printf("Error creating CSV file\n");
+        return;
+    }
+    fprintf(f, "ID,Name,Category,Location,Price,Quantity\n");
+    for (int i = 0; i < count; i++) {
+        fprintf(f, "%d,\"%s\",\"%s\",\"%s\",%d,%d\n",
+            mass[i].id, mass[i].name, mass[i].category,
+            mass[i].location, mass[i].price, mass[i].num);
+    }
+    fclose(f);
+    printf("Exported %d records to %s\n", count, filename);
+}
 void poisk(Products* prod, Products_for_s prods, int count) {
     int found = 0;
 
@@ -891,6 +905,7 @@ void menu(Products** mass, int* count) {
         printf("7. Sort database\n");
         printf("8. Display database\n");
         printf("9. Save database to file\n");
+        printf("11.export to csv");
         printf("0. Exit\n");
 
         printf("\nSelect action: ");
@@ -990,6 +1005,14 @@ void menu(Products** mass, int* count) {
         }
         case 7: {
             sort(*mass, *count);
+            break;
+        }
+        case 11: {
+            char csv_name[100];
+            printf("Enter CSV filename: ");
+            scanf_s("%s", csv_name, (unsigned)_countof(csv_name));
+            while (getchar() != '\n');
+            export_to_csv(*mass, *count, csv_name);
             break;
         }
         }
